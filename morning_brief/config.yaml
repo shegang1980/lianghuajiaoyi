@@ -1,0 +1,77 @@
+tz: Asia/Shanghai
+window_hours: 17
+per_bucket: 60
+sources: [cls, eastmoney, sina, ths]
+
+markets:
+  - {code: gb_dji, name: 道琼斯工业指数}
+  - {code: gb_ixic, name: 纳斯达克综合指数}
+  - {code: gb_inx, name: 标普500指数}
+  - {code: rt_hkHSI, name: 恒生指数}
+  - {code: b_NKY, name: 日经225指数}
+  - {code: b_UKX, name: 英国富时100指数}
+  - {code: b_DAX, name: 德国DAX指数}
+  - {code: hf_GC, name: 纽约黄金期货}
+  - {code: hf_CL, name: 纽约原油期货}
+
+buckets:
+  order: [美股, 欧洲市场, 亚太与港股, 大宗商品与汇率, 宏观政策, 其他/公司]
+  markets:
+    美股: [美股, 纳斯达克, 纳指, 道琼斯, 道指, 标普, 华尔街, 特斯拉, 英伟达, 苹果, 微软, 中概股]
+    欧洲市场: [欧洲股市, 欧股, 英国股市, 德国股市, 法国股市, 富时, DAX, CAC, 欧洲央行]
+    亚太与港股: [港股, 恒生, 恒指, 日经, 韩国股市, 澳洲股市, 南向资金, 港交所]
+    大宗商品与汇率: [黄金, 白银, 原油, WTI, 布伦特, 布油, 铜, 美元指数, 美债, 离岸人民币, 美元, 日元, 欧元]
+  macro: [美联储, 欧洲央行, 日本央行, 央行, 财政部, GDP, PMI, CPI, PPI, 非农, 降息, 加息, 利率, 通胀, 就业, 贸易, 关税, 地缘]
+  macro_excludes: [个股, 涨停, 龙虎榜]
+
+state_file: data/state.json
+news_input_file: data/combined_input.md
+brief_dir: data/briefs
+
+llm:
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  api_key_env: LLM_API_KEY
+  prompt_file: prompt.md
+  temperature: 0.2
+  max_tokens: 7000
+  timeout: 300
+  max_input_chars: 50000
+  footer: "资料来源为公开行情、新闻和机构公开材料；可能含延迟或摘要失真，仅供研究，不构成投资建议。"
+
+delivery:
+  channels:
+    - type: file
+      path: data/briefs
+    # 设置 WECOM_WEBHOOK_URL 环境变量后，取消下面两行注释即可推送。
+    # - type: wecom
+    #   webhook_env: WECOM_WEBHOOK_URL
+
+digest:
+  window_hours: 96
+  per_article_chars: 5000
+  max_articles: 8
+  sources:
+    - type: rss
+      url: https://www.federalreserve.gov/feeds/speeches.xml
+      account: Federal Reserve
+      tag: 美联储公开演讲
+    - type: rss
+      url: https://www.federalreserve.gov/feeds/press_all.xml
+      account: Federal Reserve
+      tag: 美联储公开材料
+    - type: rss
+      url: https://www.ecb.europa.eu/rss/press.html
+      account: European Central Bank
+      tag: 欧洲央行公开材料
+    # 有合法获取的研报文本时，可新增本地目录源（支持 .md/.txt/.html）：
+    # - type: dir
+    #   path: /absolute/path/to/research
+    #   account: 已授权研报
+    #   tag: 外资投行研报
+  state_file: data/digest_state.json
+  input_file: data/digest_input.md
+  brief_dir: data/digest_briefs
+
+schedule:
+  run_at: "08:20"

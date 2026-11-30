@@ -9,3 +9,5 @@ build/
 .DS_Store
 .venv/
 venv/
+morning_brief/data/
+.pytest_cache/

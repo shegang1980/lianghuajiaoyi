@@ -2,3 +2,5 @@ flask>=2.0
 requests>=2.22
 pandas>=2.0
 akshare>=1.10
+beautifulsoup4>=4.12
+cn-morning-call @ git+https://github.com/fangjian6617-bit/cn-morning-call.git@a04c81240f4e6f2f5bc03dbbe717a95606d0b86d
