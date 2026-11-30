@@ -10,4 +10,9 @@ fi
 
 mkdir -p "$ROOT/morning_brief/data"
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
-exec python3 -m morning_brief.run --config "$ROOT/morning_brief/config.yaml"
+
+PYTHON_BIN="$ROOT/.venv/bin/python"
+if [[ ! -x "$PYTHON_BIN" ]]; then
+  PYTHON_BIN="python3"
+fi
+exec "$PYTHON_BIN" -m morning_brief.run --config "$ROOT/morning_brief/config.yaml"
